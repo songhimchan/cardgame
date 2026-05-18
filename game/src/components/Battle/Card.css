@@ -1,0 +1,117 @@
+.card-container {
+  width: 160px;
+  height: 240px;
+  background: rgba(30, 30, 35, 0.9);
+  border: 2px solid #5a5a66;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  color: #f0f0f0;
+  backdrop-filter: blur(5px);
+  user-select: none;
+}
+
+.card-container:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(200, 150, 50, 0.4);
+  border-color: #d4af37; /* 무협풍 금색 */
+  z-index: 10;
+}
+
+.card-container.disabled {
+  opacity: 0.5;
+  filter: grayscale(80%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  border-color: #333;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-cost {
+  width: 28px;
+  height: 28px;
+  background: #3498db; /* 진기(마나) 색상 */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 0 8px rgba(52, 152, 219, 0.8);
+}
+
+.card-tier {
+  font-size: 0.8rem;
+  background: #555;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 8px;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.card-image-placeholder {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  border: 1px inset #444;
+}
+
+.card-type-label {
+  text-align: center;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #aaa;
+  margin-bottom: 4px;
+}
+
+.card-description {
+  font-size: 0.85rem;
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  color: #ddd;
+}
+
+.card-stat {
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.card-stat.damage {
+  background: rgba(231, 76, 60, 0.2);
+  color: #e74c3c;
+}
+
+.card-stat.block {
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+}
+
+/* 카드 타입별 테마 */
+.card-container.type-공격 { border-color: #8c3a3a; }
+.card-container.type-방어 { border-color: #3a8c6a; }
+.card-container.type-보법 { border-color: #3a5c8c; }
